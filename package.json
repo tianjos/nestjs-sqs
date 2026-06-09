@@ -1,0 +1,89 @@
+{
+  "name": "@tianjos/nestjs-sqs",
+  "version": "1.0.0",
+  "description": "NestJS SQS transport with forRoot/forFeature pattern, automatic validation, CLS propagation and testing utilities",
+  "license": "MIT",
+  "author": "tianjos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tianjos/nestjs-sqs"
+  },
+  "keywords": [
+    "nestjs",
+    "sqs",
+    "aws",
+    "messaging",
+    "queue",
+    "transport"
+  ],
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./testing": {
+      "import": "./dist/testing/index.mjs",
+      "require": "./dist/testing/index.js",
+      "types": "./dist/testing/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:e2e": "jest --config jest.e2e.config.js --runInBand",
+    "lint": "eslint src",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "nestjs-cls": {
+      "optional": true
+    },
+    "@nestjs/terminus": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.0.0",
+    "sqs-consumer": "^11.0.0",
+    "class-transformer": "^0.5.0",
+    "class-validator": "^0.14.0",
+    "p-limit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@nestjs/terminus": "^11.0.0",
+    "nestjs-cls": "^4.0.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "@types/node": "^22.0.0",
+    "testcontainers": "^10.0.0"
+  }
+}

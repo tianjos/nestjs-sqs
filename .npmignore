@@ -1,0 +1,9 @@
+__tests__/
+src/
+*.spec.ts
+*.e2e-spec.ts
+tsup.config.ts
+tsconfig*.json
+jest*.config.js
+.eslintrc.js
+.github/
